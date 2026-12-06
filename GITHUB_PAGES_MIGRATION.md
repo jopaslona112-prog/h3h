@@ -13,3 +13,7 @@ Verified: 11 existing regression suites; Pages CORS security tests; six compiled
 Current blocker: connected GitHub account Holy3holy-dev has pull only. Owner must grant Write and invitation must be accepted. Push prepared changes, enable Pages, wait for successful workflow, then verify all games and notifications in the published Pages browser. Do not disable Netlify: it remains the backend by user decision.
 
 The previous Netlify production deploy is 6afcb8d40abb883a71139d31 for rollback. Evidence JSON is stored in the chat outputs directory, outside this repository.
+
+## Branch publication
+
+The owner selected branch publication because the stored Git credential lacks workflow scope. The generated frontend was pushed to gh-pages at 114c6e681f201650d224a257034d0a43ccb54069. Owner must select Settings > Pages > Deploy from a branch > gh-pages > /(root). Original .github workflows are preserved in main; the proposed Pages Actions workflow is stored as tools/pages-workflow.yml for later owner installation. Updates to main do not yet automatically update gh-pages. Rebuild with H3H_BACKEND_URL=https://iridescent-lolly-73cae4.netlify.app node scripts/build-pages.mjs and publish dist-pages to gh-pages, or have the owner install the proposed workflow and switch Pages source to GitHub Actions. Never merge gh-pages into main: it is only the generated frontend.
