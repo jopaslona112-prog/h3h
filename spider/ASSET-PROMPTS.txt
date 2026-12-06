@@ -1,0 +1,90 @@
+Tool: built-in image_gen.imagegen (not CLI)
+Reference: user-supplied jumping spider sheet
+
+INITIAL PROMPT
+Use case: stylized-concept
+Asset type: production-ready 2D pixel-art game character animation sprite sheet.
+Primary request: Create a pixel art jumping spider based on the attached reference, with animated poses for a 2D game.
+Input image: reference only, for spider identity, anatomy, orange/rust fuzzy head and back, charcoal gray furry legs, cream striped pedipalps and large shiny black eyes. Do not reproduce reference captions or layout.
+Style: true crisp retro pixel art, chunky square pixels, limited coherent 20-28 color palette, dark outline, clustered highlights, no antialiasing, no smooth painted furry detail. Designed on a 96x96 logical pixel frame grid. Cute fierce jumping spider, eight legs, legible silhouette.
+Canvas/layout: EXACTLY 6 columns and 5 rows, 30 frames total. Uniform rectangular grid, full canvas equally divided into cells. Each cell contains exactly one complete spider, no other object. No titles, no labels, no grid lines, no text. Canvas preferred 1536 x 1280, each cell 256 x 256; maintain exact 6:5 layout if output differs. Transparent empty space in all cells, preserve generous margins.
+Camera: same side / three-quarter side perspective facing RIGHT in ALL 30 frames, including attacks and hit. Same character, size, palette and lighting throughout. This is for a platform game. Center of body aligned consistently x, grounded feet at same baseline. Max spider width 75% of cell. No cropping, no overlap between cells, no shadows on floor.
+Row 1, idle: 6 successive unique subtle breathing frames, slight body rise and settle and pedipalp motion, feet planted. Smooth cyclic idle.
+Row 2, walk: 6 chronological frames of a continuous alternating eight-leg walk cycle, clear different alternating leg positions, fixed body position in cell, modest body bob. Smooth seamless last-to-first transition.
+Row 3, jump: 6 chronological frames: crouch, takeoff with legs pushing downward, ascent legs spread, apex legs tucked, descending reaching feet, landing compressed. Body rises within the cell at middle frames, no directional camera changes.
+Row 4, attack: 6 chronological frames: anticipate crouch, lean forward, fast lunge, bite with fangs out and pedipalps separated, retract, return to ready. Face always right.
+Row 5, hit: 6 chronological frames: recoil tilted backward, stronger backward flinch, stunned lowered pose, stunned low hold with changed legs, start recovering, upright recovered.
+Constraints: real RGBA transparency, identical frame dimensions, reliable rectangular animation grid, one isolated spider per cell, strict pixel art. NOT a concept poster, no photorealism, no blurred pixels, no black background, no checkerboard painted into image, no decorations or effects.
+
+FINAL PROMPT
+Use case: stylized-concept. Production pixel-art animation sprite sheet, based on the attached generated spider art (identity and style reference).
+Rebuild this as a STRICT regular grid for slicing in a game engine. Exactly SIX columns by FIVE rows, 30 isolated spiders total, exactly 6 frames in every row, including jump. Every cell has wide totally transparent empty margins on all four sides. No spider may approach or touch its cell borders. No overlapping legs from adjacent frames. Preferred canvas 1536x1280. Each spider maximum 65% cell width, maximum 65% cell height. No text, labels, shadows or decorations.
+Keep the rust-orange jumping spider, charcoal legs, cream striped face, large black shiny eyes, same pixel art identity, limited palette, chunky hard pixel clusters.
+Camera MUST remain the same three-quarter side view facing RIGHT for all frames. Do not turn to face camera during jump or bite. Consistent character size, camera and light.
+Row1: SIX chronological idle breathing poses, subtle bob, grounded.
+Row2: SIX chronological alternating eight-leg walk poses, clear cycle.
+Row3: SIX chronological jump poses: crouch / takeoff / ascent / apex / descent / land.
+Row4: SIX chronological bite attack poses: windup / lunge / extended lunge / bite / retract / neutral.
+Row5: SIX chronological hit reaction poses: small recoil / strong recoil / stunned / stunned hold / recover / neutral.
+Every frame center is at its cell center, grounded feet baseline at 78% cell height except jumping frames which rise modestly within their cells. All must fit without crossing borders.
+Background: actual RGBA TRANSPARENT alpha zero everywhere outside the spider. No painted background, no checkerboard. True crisp pixel art, no smoothing. This is a technical sprite sheet for a 2D game, not an illustration poster.
+
+
+
+Mode: built-in image_gen. One generation per asset; no retries or variants.
+
+TERRARIUM BACKGROUND
+Use case: stylized-concept
+Asset type: pixel-art environment background for a Russian mini-game about a growing orange jumping spider in a terrarium; the spider is already animated and will be overlaid separately.
+Primary request: immersive crisp pixel-art side-view terrarium interior, landscape 1536x1024.
+Scene/backdrop: moss floor running across the lower 25 percent of the frame; deep teal pine and fern foliage framing the edges and back; small pieces of bark and rocks at the lower corners. Glowing warm amber motes scattered lightly in the air.
+Composition/framing: an inviting side-view environment with open quiet clear central ground for the game character, central area uncluttered and readable. Environment fills the image edge to edge, no glass framing or visible container border.
+Style/medium: beautiful sharp pixel art, deliberate square pixel clusters, consistent pixel scale, no anti-aliased painted softness. Dark cozy jewel tones, deep teal and moss green with warm amber highlights.
+Constraints: no spiders, no insects or animals, no text, no UI, no labels, no borders, no watermarks, not a photograph. Preserve sharp pixels.
+
+PREY SPRITE SHEET
+Use case: stylized-concept
+Asset type: transparent pixel-art prey sprite sheet for a Russian terrarium mini-game.
+Primary request: exactly FOUR equally sized invisible cells in ONE horizontal row, one complete bug centered in each cell, generous transparent margins. Canvas is landscape, target 1536x512 if possible, with 4 cells of equal width. The four bugs must be separated and fit wholly inside their cells with no overlaps.
+Subjects left to right: cell 1 small fruit fly with folded wings; cell 2 green cricket seen from the side; cell 3 golden mealworm curled; cell 4 copper round beetle.
+Style/medium: consistent crisp pixel art, dark outlines, limited color palette, each insect rendered as a small readable sprite at about 24–40 logical pixels across, scaled up with nearest-neighbor crisp square pixels. Keep all four sprites at consistent visual scale.
+Composition/framing: bug centers at exactly 12.5 percent, 37.5 percent, 62.5 percent and 87.5 percent of canvas width, all centered vertically. Transparent margins on all sides.
+Constraints: genuinely transparent alpha background; no scene, no ground, no shadows outside the insect, no divider lines, no cell borders, no text, no labels, no numbers, no scenery, no watermark. Exactly one fly, one cricket, one mealworm and one beetle. Preserve sharp pixel edges.
+
+
+Mode: built-in image_gen. Exactly one generation per asset; no retries or variants.
+
+PREY ANIMATIONS
+
+Use case: stylized-concept
+Asset type: animated transparent prey sprite sheet for a pixel-art terrarium game.
+Input images: the attached existing prey sheet is an IDENTITY and PALETTE reference, not a layout target. Preserve the fruit fly, green cricket, golden curled mealworm and copper round beetle designs.
+Primary request: create a TRUE RGBA transparent square sprite sheet, target 1024x1024, EXACTLY 4 columns by 4 rows of identical invisible square cells, 16 complete isolated frames. Each insect centered in its cell with generous transparent margins, fixed body scale and fixed anchor within each row, suitable for CSS sprite-sheet animation. No divider lines.
+Row 1: the same small fruit fly as reference, four chronological wingbeat and walking poses; folded wings, slightly lifted wings, wingbeat, settled folded wings. Face left in all four.
+Row 2: the same green cricket as reference, four chronological walking and tiny hop poses with alternating leg positions. Face left in all four.
+Row 3: the same curled golden mealworm as reference, four subtle chronological wriggling curl poses. Head remains on the left in all four.
+Row 4: the same copper round beetle as reference, four chronological walking poses with alternating legs. Face left in all four.
+Style/medium: consistent crisp chunky pixel art, dark outlines and limited palette, hard square pixel clusters, matching reference identity. Keep whole insects and antennae wholly within each cell, with ample transparent empty space.
+Constraints: exactly 16 insects, one per cell; genuine transparent alpha background, no backdrop, no ground, no borders, no grid, no labels, no numbers, no text, no UI, no decorations, no hearts, no shadows outside insects. Do not include scenery. All rows use same camera and visual scale as the reference.
+
+SPIDER HOUSE
+
+Use case: stylized-concept
+Asset type: isolated transparent pixel-art tiny house sprite for an orange jumping-spider terrarium game.
+Primary request: a tiny cozy bark-and-wood hut, complete silhouette, on a genuinely transparent RGBA square canvas, target 1024x1024.
+Subject: small rustic wooden shelter made from warm brown bark and wood, soft mossy green roof, dark arched doorway with warm amber light glowing gently inside, a few small steps into the doorway. Front three-quarter view. The house fills about 75 percent of canvas width, centered with generous transparent margins.
+Style/medium: crisp chunky pixel art with dark outlines and hard square pixel clusters, limited jewel-tone forest palette. Dark teal shadows, moss greens, warm brown wood, amber interior light. Cozy miniature scale matching a pixel-art forest terrarium and orange jumping spider game.
+Composition: whole roof, house, doorway, steps and tiny moss base visible; no cropped silhouette. Only a very small moss base directly under the house, no surrounding landscape or scenery.
+Constraints: true transparent alpha background; no spider, no insects, no creatures, no people, no labels, no text, no UI, no hearts, no watermarks, no grid, no borders, no full scene, no additional objects, no cast shadow outside the hut and its tiny moss base.
+
+SPIDER EXTRA JOY/SLEEP
+
+Use case: stylized-concept
+Asset type: additional animated transparent spider sprite sheet for the existing orange jumping-spider terrarium game.
+Input images: attached existing spider sprite sheet is the EXACT CHARACTER IDENTITY reference. Preserve its orange furry head and abdomen, charcoal legs, cream leg and pedipalp highlights, large glossy black eyes, distinctive silhouette and chunky pixel-art style. Keep same right-facing three-quarter camera as the reference.
+Primary request: genuinely transparent RGBA sprite sheet, EXACTLY 6 columns by 2 rows of equally sized invisible cells, EXACTLY 12 complete isolated spider frames. Target landscape canvas 1536x512. One spider centered in each cell, with wide transparent margins, consistent body size and anchor, complete legs wholly inside each cell.
+Top row: six chronological joy poses forming a smooth loop: neutral happy stance, small bounce begins and pedipalps lift, happy peak bounce with lifted pedipalps, bounce comes down, soft settled stance, return to first stance. Same right-facing three-quarter camera throughout. Express joy only through spider posture.
+Bottom row: six chronological sleep poses forming a subtle breathing loop: legs curled close to body, eyes gently closed, small sleeping body bob rises and falls across six frames. The spider remains the same size, camera, identity and cell anchor, with relaxed folded legs. No additional objects.
+Style/medium: TRUE crisp chunky pixel art, hard square pixels and dark contours, exactly matching reference character colors and detail. No soft painted lines.
+Constraints: exactly 12 spiders, 6 in each row; true transparent alpha background; no scene, no ground, no grid, no divider lines, no borders, no labels, no text, no hearts, no Z symbols, no symbols, no effects, no motion streaks, no shadow drawn outside spider, no watermark. Every frame must fit its regular cell with generous margins. Do not change the character species or colors.
+

@@ -1,0 +1,7 @@
+/api/visit /.netlify/functions/visit 200
+/api/letter /.netlify/functions/letter 200
+/api/health /.netlify/functions/health 200
+/api/admin/auth /.netlify/functions/admin-auth 200
+/api/admin/media /.netlify/functions/media?admin=1 200
+/api/content /.netlify/functions/content 200
+/media/* /.netlify/functions/media?id=:splat 200

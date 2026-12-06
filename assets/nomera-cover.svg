@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" width="960" height="720" role="img" aria-labelledby="title desc">
+  <title id="title">H3H Nomera — гараж и гонки</title>
+  <desc id="desc">Лаймовый спортивный автомобиль на тёмной трассе, стартовая разметка и номер 777. Иллюстрация для карточки игры.</desc>
+  <defs>
+    <radialGradient id="back"><stop stop-color="#354b31"/><stop offset="1" stop-color="#101b1c"/></radialGradient>
+    <linearGradient id="body" x2=".2" y2="1"><stop stop-color="#daee9e"/><stop offset=".45" stop-color="#8fad53"/><stop offset="1" stop-color="#3e613b"/></linearGradient>
+    <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#50676b"/><stop offset=".5" stop-color="#1c2b32"/><stop offset="1" stop-color="#0d171e"/></linearGradient>
+    <linearGradient id="asphalt" x2="0" y2="1"><stop stop-color="#253432"/><stop offset="1" stop-color="#101b1c"/></linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#c8dba3" stroke-opacity=".045"/></pattern>
+    <pattern id="finish" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M0 0h21v21H0zm21 21h21v21H21z" fill="#c8d5bc" opacity=".22"/></pattern>
+    <filter id="blur"><feGaussianBlur stdDeviation="15"/></filter>
+  </defs>
+  <rect width="960" height="720" fill="url(#back)"/><rect width="960" height="720" fill="url(#grid)"/>
+  <circle cx="560" cy="290" r="215" fill="none" stroke="#c5dc8f" stroke-opacity=".10"/>
+  <circle cx="560" cy="290" r="185" fill="none" stroke="#c5dc8f" stroke-opacity=".05" stroke-dasharray="2 12"/>
+  <text x="56" y="70" fill="#c2cfb2" font-family="Arial,sans-serif" font-size="11" letter-spacing="5">H3H / NOMERA</text>
+  <text x="904" y="70" text-anchor="end" fill="#819780" font-family="Arial,sans-serif" font-size="11" letter-spacing="2">GARAGE → GRID</text>
+  <path d="M-80 520 1030 328V720H-80Z" fill="url(#asphalt)"/>
+  <path d="m-60 605 1080-186M-60 638 1020 452" fill="none" stroke="#c9dd8e" stroke-opacity=".16" stroke-width="2"/>
+  <path d="m-30 696 1060-183" fill="none" stroke="#d9e3c7" stroke-opacity=".3" stroke-width="5" stroke-dasharray="40 35"/>
+  <path d="m789 369 98-17 74 348-94 17Z" fill="url(#finish)"/>
+  <g fill="none" stroke="#bfd88b" stroke-linecap="round"><path d="m75 329 177-29m-226 66 190-32m-95 66 119-20" opacity=".15"/><path d="m48 442 145-25m-85 55 72-12" opacity=".35"/></g>
+  <ellipse cx="510" cy="498" rx="293" ry="37" transform="rotate(-9 510 498)" fill="#000" opacity=".42" filter="url(#blur)"/>
+  <g transform="translate(118 128) rotate(-9 370 270)">
+    <path d="m98 273 60-64 129-61h184l112 65 80 26 38 56-8 66-65 24-463-10-63-28Z" fill="#15231f" stroke="#091715" stroke-width="7"/>
+    <path d="m107 270 69-54 121-56h166l111 65 77 26 31 42-15 34-521-2-47-22Z" fill="url(#body)" stroke="#a5bb7c" stroke-width="2"/>
+    <path d="m208 215 97-47h148l78 53-162-10Z" fill="url(#glass)" stroke="#d3e5af" stroke-opacity=".55" stroke-width="2"/>
+    <path d="m354 169 4 42m15 2 7 104" fill="none" stroke="#89a45d" stroke-width="6"/>
+    <path d="m116 271 114-30 318 2 112 17-38 48-452 5Z" fill="#a9c375" opacity=".27"/>
+    <path d="m302 242 238 2m-363 42 335 4" fill="none" stroke="#ddedb4" stroke-opacity=".5" stroke-width="2"/>
+    <path d="m467 253 30 1" stroke="#314c35" stroke-width="6" stroke-linecap="round"/>
+    <path d="m144 287 22 1m452-14 48 12-5 15-49-10Z" fill="#f0f4da"/>
+    <path d="m114 299 25 4" stroke="#d47e67" stroke-width="10"/>
+    <path d="m163 333 453 4" stroke="#0a1716" stroke-width="15"/>
+    <g fill="#10191b" stroke="#1c2928" stroke-width="7"><circle cx="232" cy="332" r="57"/><circle cx="572" cy="337" r="57"/></g>
+    <g fill="#243437" stroke="#97a58c" stroke-width="3"><circle cx="232" cy="332" r="36"/><circle cx="572" cy="337" r="36"/></g>
+    <g fill="none" stroke="#b5c4a2" stroke-width="6"><path d="m232 299v66m-31-43 63 20m-52 17 41-53m319-2v66m-31-43 63 20m-52 17 41-53"/></g>
+    <g fill="#b3cc82"><circle cx="232" cy="332" r="9"/><circle cx="572" cy="337" r="9"/></g>
+    <path d="m126 220 24-17 6 9-22 15" fill="#9eb671"/><path d="m137 212-30-7" stroke="#445e3a" stroke-width="7"/>
+    <path d="m632 246 56 7" stroke="#233a2e" stroke-width="9" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(92 548) rotate(-7)">
+    <rect width="251" height="73" rx="9" fill="#e6e8d9" stroke="#aebaa3" stroke-width="3"/>
+    <rect x="7" y="7" width="237" height="59" rx="5" fill="none" stroke="#26382f" stroke-width="2"/>
+    <path d="M191 8v57" stroke="#26382f" stroke-width="2"/>
+    <text x="20" y="49" font-family="Arial,sans-serif" font-size="33" font-weight="700" letter-spacing="2" fill="#1a2a24">Н 777 НН</text>
+    <text x="202" y="35" font-family="Arial,sans-serif" font-size="21" font-weight="700" fill="#1a2a24">777</text>
+    <text x="202" y="54" font-family="Arial,sans-serif" font-size="11" letter-spacing="1" fill="#1a2a24">H3H</text>
+  </g>
+  <text x="904" y="666" text-anchor="end" fill="#c8d7ac" font-family="Arial,sans-serif" font-size="12" letter-spacing="3">КОЛЛЕКЦИЯ. ГАРАЖ. ГОНКА.</text>
+</svg>
