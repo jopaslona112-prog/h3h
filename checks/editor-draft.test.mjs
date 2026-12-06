@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {readDraft,writeDraft,removeDraft,DRAFT_KEY} from '../public/admin/draft.mjs';
+import {DEFAULT_CONTENT} from '../netlify/lib/content.mjs';
+const values=new Map();
+const storage={getItem:key=>values.get(key),setItem:(key,value)=>values.set(key,value),removeItem:key=>values.delete(key)};
+assert.equal(readDraft(storage),null);
+const content=structuredClone(DEFAULT_CONTENT);content.hero.titleTop='Неопубликованная правка';
+assert.equal(writeDraft(storage,content,'revision-original',1234),true);
+content.hero.titleTop='Изменено позже';
+const draft=readDraft(storage);
+assert.equal(draft.content.hero.titleTop,'Неопубликованная правка');assert.equal(draft.revision,'revision-original');assert.equal(draft.savedAt,1234);
+values.set(DRAFT_KEY,'{bad json');assert.equal(readDraft(storage),null);
+values.set(DRAFT_KEY,JSON.stringify({version:999,content,revision:'r',savedAt:1234}));assert.equal(readDraft(storage),null);
+const denied={getItem(){throw Error('denied');},setItem(){throw Error('quota');},removeItem(){throw Error('denied');}};
+assert.equal(writeDraft(denied,content,'r'),false);assert.equal(readDraft(denied),null);assert.equal(removeDraft(denied),false);
+writeDraft(storage,content,'r');assert.equal(removeDraft(storage),true);assert.equal(readDraft(storage),null);
+console.log('PASS: independent editor drafts preserve content/revision, reject invalid data and handle unavailable storage.');

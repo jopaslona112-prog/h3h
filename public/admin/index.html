@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080b10">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title>H3H · Редактор</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="editor.css"><link rel="stylesheet" href="visual.css">
+  <script type="module" src="admin.mjs"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Вернуться на сайт"><strong>H3H<span>✳</span></strong><small>РЕДАКТОР ОРБИТЫ</small></a>
+    <div class="top-actions">
+      <a href="/" target="_blank" rel="noopener">Открыть сайт ↗</a>
+      <button id="logout" type="button" hidden>Выйти</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="gate" id="gate" aria-labelledby="gateTitle">
+      <div class="gate-orbit" aria-hidden="true"><span>H3H</span><i></i></div>
+      <p class="eyebrow">ЗАКРЫТАЯ ОРБИТА</p>
+      <h1 id="gateTitle">Вход в редактор.</h1>
+      <p id="gateText">Код придёт в твой Telegram-бот. Он действует десять минут.</p>
+      <button class="primary" id="requestCode" type="button">Получить код в Telegram</button>
+      <form id="codeForm" hidden>
+        <label for="code">Код из сообщения</label>
+        <input id="code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000" required>
+        <button class="primary" type="submit">Войти</button>
+        <button class="quiet" id="newCode" type="button">Получить новый код</button>
+      </form>
+      <p class="status" id="gateStatus" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="workspace" id="workspace" hidden>
+      <div class="workspace-head">
+        <div><p class="eyebrow">УПРАВЛЕНИЕ САЙТОМ</p><h1>Редактор сайта</h1><p>Меняй тексты, добавляй материалы и загружай файлы.</p></div>
+        <div class="save-state"><span id="saveDot"></span><strong id="saveLabel">Всё сохранено</strong><small id="updatedAt"></small></div>
+      </div>
+
+      <div class="draft-banner" id="draftBanner" hidden><p id="draftText"></p><button class="quiet" id="restoreDraft" type="button">Восстановить</button><button class="quiet" id="discardDraft" type="button">Удалить черновик</button></div>
+      <div class="workspace-tools"><p id="draftStatus" role="status">Правки появятся на сайте после публикации.</p><button class="quiet" id="revert" type="button" disabled>Отменить правки</button></div>
+      <nav class="tabs" role="tablist" aria-label="Разделы редактора">
+        <button type="button" id="tab-visual" role="tab" aria-controls="visualPanel" data-tab="visual" aria-selected="true">Визуально</button>
+        <button type="button" id="tab-page" role="tab" aria-controls="pageForm" data-tab="page" tabindex="-1" aria-selected="false">Поля</button>
+        <button type="button" id="tab-entries" role="tab" aria-controls="entriesPanel" tabindex="-1" data-tab="entries" aria-selected="false">Материалы <span id="entryCount">0</span></button>
+        <button type="button" id="tab-media" role="tab" aria-controls="mediaPanel" tabindex="-1" data-tab="media" aria-selected="false">Файлы <span id="fileCount">0</span></button>
+      </nav>
+
+      <section id="visualPanel" class="panel visual-panel" role="tabpanel" aria-labelledby="tab-visual" data-panel="visual">
+        <div class="visual-toolbar"><div class="visual-devices" role="group" aria-label="Размер страницы"><button type="button" id="visualPhone" aria-pressed="true">Телефон</button><button type="button" id="visualWide" aria-pressed="false">Компьютер</button></div><div class="visual-history"><button type="button" id="visualUndo" disabled aria-label="Отменить действие">↶</button><button type="button" id="visualRedo" disabled aria-label="Повторить действие">↷</button></div><button type="button" id="visualTheme">Цвета</button><button type="button" id="visualAdd">+ Материал</button><button type="button" id="visualRefresh" aria-label="Обновить предпросмотр">↻</button></div>
+        <p id="visualStatus" class="visual-status" role="status">Открываю страницу…</p>
+        <div class="visual-grid"><aside class="visual-outline"><h2>Структура</h2><p>Перетаскивай разделы или используй стрелки.</p><div id="visualOutline"></div></aside><div class="visual-stage"><iframe id="visualFrame" class="phone" title="Визуальный редактор страницы" sandbox="allow-same-origin"></iframe></div><aside id="visualInspector" class="visual-inspector"><h3>Свойства блока</h3><p>Выбери текст или изображение на странице.</p></aside></div>
+      </section>
+
+      <form id="pageForm" hidden class="panel" role="tabpanel" aria-labelledby="tab-page" data-panel="page">
+        <details open>
+          <summary><span>01</span><strong>Первый экран</strong><small>Главный заголовок и Twitch</small></summary>
+          <div class="fields">
+            <label class="wide">Строка над заголовком<input data-path="hero.eyebrow" maxlength="120"></label>
+            <label>Первая строка заголовка<input data-path="hero.titleTop" maxlength="100"></label>
+            <label>Вторая строка заголовка<input data-path="hero.titleEmphasis" maxlength="120"></label>
+            <label class="wide">Описание<textarea data-path="hero.description" maxlength="700" rows="3"></textarea></label>
+            <label>Рукописная подпись<input data-path="hero.handwritten" maxlength="140"></label>
+            <label>Текст кнопки Twitch<input data-path="hero.twitchLabel" maxlength="100"></label>
+            <label class="wide">Ссылка Twitch<input data-path="hero.twitchUrl" type="url" inputmode="url" maxlength="1000"></label>
+          </div>
+        </details>
+
+        <details>
+          <summary><span>02</span><strong>Чем живу</strong><small>Заголовок и три карточки</small></summary>
+          <div class="fields">
+            <label>Метка раздела<input data-path="now.kicker" maxlength="100"></label>
+            <label>Заголовок<input data-path="now.title" maxlength="120"></label>
+            <label class="wide">Описание<textarea data-path="now.description" maxlength="400" rows="2"></textarea></label>
+          </div>
+          <div class="subcards">
+            <fieldset><legend>Карточка 1</legend><label>Метка<input data-path="cards.0.kicker" maxlength="80"></label><label>Заголовок<input data-path="cards.0.title" maxlength="120"></label><label>Текст<textarea data-path="cards.0.text" rows="3" maxlength="700"></textarea></label><label>Подпись ссылки<input data-path="cards.0.label" maxlength="120"></label><label>Ссылка<input data-path="cards.0.url" type="url" inputmode="url" maxlength="1000"></label></fieldset>
+            <fieldset><legend>Карточка 2</legend><label>Метка<input data-path="cards.1.kicker" maxlength="80"></label><label>Заголовок<input data-path="cards.1.title" maxlength="120"></label><label>Текст<textarea data-path="cards.1.text" rows="3" maxlength="700"></textarea></label><label>Подпись ссылки<input data-path="cards.1.label" maxlength="120"></label><label>Ссылка<input data-path="cards.1.url" type="url" inputmode="url" maxlength="1000"></label></fieldset>
+            <fieldset><legend>Карточка 3</legend><label>Метка<input data-path="cards.2.kicker" maxlength="80"></label><label>Заголовок<input data-path="cards.2.title" maxlength="120"></label><label>Текст<textarea data-path="cards.2.text" rows="3" maxlength="700"></textarea></label><label>Нижняя подпись<input data-path="cards.2.label" maxlength="120"></label><label>Ссылка, если нужна<input data-path="cards.2.url" type="url" inputmode="url" maxlength="1000"></label></fieldset>
+          </div>
+        </details>
+
+        <details>
+          <summary><span>03</span><strong>Хвостатые</strong><small>Тексты над фотографиями</small></summary>
+          <div class="fields">
+            <label>Метка раздела<input data-path="cats.kicker" maxlength="100"></label>
+            <label>Начало заголовка<input data-path="cats.title" maxlength="100"></label>
+            <label>Выделенная часть<input data-path="cats.emphasis" maxlength="100"></label>
+            <label class="wide">Описание<textarea data-path="cats.description" rows="2" maxlength="400"></textarea></label>
+          </div>
+        </details>
+
+        <details>
+          <summary><span>04</span><strong>Личное письмо</strong><small>Текст рядом с формой</small></summary>
+          <div class="fields">
+            <label class="wide">Метка раздела<input data-path="letter.kicker" maxlength="100"></label>
+            <label>Первая строка заголовка<input data-path="letter.titleTop" maxlength="100"></label>
+            <label>Вторая строка заголовка<input data-path="letter.titleBottom" maxlength="120"></label>
+            <label class="wide">Абзац 1<textarea data-path="letter.paragraphs.0" rows="4" maxlength="1600"></textarea></label>
+            <label class="wide">Абзац 2<textarea data-path="letter.paragraphs.1" rows="4" maxlength="1600"></textarea></label>
+            <label class="wide">Абзац 3<textarea data-path="letter.paragraphs.2" rows="4" maxlength="1600"></textarea></label>
+            <label>Подпись<input data-path="letter.signature" maxlength="100"></label>
+          </div>
+        </details>
+
+        <details>
+          <summary><span>05</span><strong>Новые материалы</strong><small>Название добавляемого раздела</small></summary>
+          <div class="fields">
+            <label>Метка раздела<input data-path="additions.kicker" maxlength="100"></label>
+            <label>Заголовок<input data-path="additions.title" maxlength="140"></label>
+            <label class="wide">Описание<textarea data-path="additions.description" rows="2" maxlength="500"></textarea></label>
+          </div>
+        </details>
+      </form>
+
+      <section id="entriesPanel" class="panel entries-panel" role="tabpanel" aria-labelledby="tab-entries" data-panel="entries" hidden>
+        <div class="panel-head"><div><h2>Материалы</h2><p>Заметки, ссылки, фотографии и файлы появятся отдельным разделом на главной.</p></div><button class="primary compact" id="addEntry" type="button">+ Добавить</button></div>
+        <label class="entry-filter">Найти материал<input id="entrySearch" type="search" placeholder="Название или текст" autocomplete="off"></label><div id="entriesList" class="entries-list"></div>
+      </section>
+
+      <section id="mediaPanel" class="panel media-panel" role="tabpanel" aria-labelledby="tab-media" data-panel="media" hidden>
+        <div class="panel-head"><div><h2>Файлы</h2><p>Изображения до загрузки автоматически уменьшаются. Один файл — до 4 МБ.</p></div></div>
+        <form id="uploadForm" class="upload-box">
+          <label for="mediaFile"><strong>Выбрать файл</strong><span>Фото, аудио, видео, PDF, ZIP, TXT, GLB или GLTF</span></label>
+          <input id="mediaFile" name="file" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif,audio/*,video/mp4,video/webm,application/pdf,application/zip,text/plain,.glb,.gltf">
+          <button class="primary compact" type="submit">Загрузить</button>
+        </form>
+        <p class="status" id="uploadStatus" role="status" aria-live="polite"></p>
+        <div id="mediaList" class="media-list"></div>
+      </section>
+
+      <div class="draft-banner" id="conflictBanner" hidden><p>На сайте уже другая версия. Сохрани копию правок перед обновлением.</p><button class="quiet" id="downloadDraft" type="button">Скачать правки</button><button class="quiet" id="reloadContent" type="button">Загрузить с сайта</button></div><div class="savebar">
+        <p class="status" id="editorStatus" role="status" aria-live="polite"></p>
+        <button class="quiet" id="preview" type="button">Предпросмотр</button><button class="primary" id="save" type="button" disabled>Опубликовать</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="entryDialog" class="entry-dialog" aria-labelledby="entryDialogTitle">
+    <form id="entryForm">
+      <div class="dialog-head"><div><p class="eyebrow">МАТЕРИАЛ</p><h2 id="entryDialogTitle">Добавить в орбиту</h2></div><button class="close" id="closeEntry" type="button" aria-label="Закрыть">×</button></div>
+      <input id="entryId" type="hidden">
+      <div class="fields one-column">
+        <label>Тип<select id="entryType"><option value="text">Заметка</option><option value="link">Ссылка</option><option value="image">Изображение</option><option value="file">Файл</option></select></label>
+        <label>Заголовок<input id="entryTitle" maxlength="160" required></label>
+        <label>Текст<textarea id="entryText" maxlength="3000" rows="5"></textarea></label>
+        <label id="entryURLRow">Ссылка<input id="entryURL" type="url" inputmode="url" maxlength="1000" placeholder="https://..."></label>
+        <label id="entryMediaRow" hidden>Загруженный файл<select id="entryMedia"></select></label>
+        <label id="entryUploadRow" class="entry-direct-upload" hidden>Загрузить новый файл<input id="entryUpload" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif,audio/*,video/mp4,video/webm,application/pdf,application/zip,text/plain,.glb,.gltf"></label>
+        <label>Ширина карточки<select id="entryLayout"><option value="card">Обычная</option><option value="wide">Широкая</option></select></label>
+        <label>Оформление<select id="entryTone"><option value="default">Обычное</option><option value="accent">С акцентом</option><option value="muted">Спокойное</option></select></label>
+        <label>Выравнивание<select id="entryAlign"><option value="left">Слева</option><option value="center">По центру</option></select></label>
+        <label>Текст кнопки<input id="entryLabel" maxlength="120" placeholder="Открыть"></label>
+        <label class="switch"><input id="entryVisible" type="checkbox" checked><span>Показывать на сайте</span></label>
+      </div>
+      <p class="status" id="entryStatus" role="status"></p><div class="dialog-actions"><button class="quiet" id="cancelEntry" type="button">Отмена</button><button class="primary" type="submit">В черновик</button></div>
+    </form>
+  </dialog>
+<dialog id="previewDialog" class="preview-dialog" aria-labelledby="previewTitle"><div class="preview-head"><strong id="previewTitle">Предпросмотр</strong><div class="preview-sizes" role="group" aria-label="Ширина предпросмотра"><button type="button" id="previewPhone" aria-pressed="true">Телефон</button><button type="button" id="previewWide" aria-pressed="false">Широкий экран</button></div><button type="button" class="close" id="closePreview" aria-label="Закрыть предпросмотр">×</button></div><p class="status" id="previewStatus" role="status"></p><div class="preview-body"><iframe id="previewFrame" class="phone" title="Страница с неопубликованными изменениями" sandbox="allow-same-origin"></iframe></div><p class="preview-note">Не опубликовано · просмотр оформления, без игры и отправки писем</p></dialog>
+</body>
+</html>

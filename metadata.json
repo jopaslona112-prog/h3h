@@ -1,0 +1,6 @@
+{
+  "name": "H3H Universe",
+  "description": "Вселенная H3H: интерактивная 3D-карта миров, Cosmic 3D, МИКРО, Паучий уголок, Номера и мастерская проектов.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

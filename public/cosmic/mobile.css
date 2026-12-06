@@ -1,0 +1,38 @@
+/* The flight stays open; secondary information lives in the flight menu. */
+.cosmic3d #c3canvas{z-index:0;user-select:none}
+.cosmic3d .c3-vignette{z-index:1}
+.cosmic3d .c3-hud{z-index:2;touch-action:none}
+.cosmic3d{--flight-top:max(14px,env(safe-area-inset-top));--flight-bottom:max(14px,env(safe-area-inset-bottom));--flight-left:max(14px,env(safe-area-inset-left));--flight-right:max(14px,env(safe-area-inset-right))}
+.c3-top{top:var(--flight-top);left:var(--flight-left);right:var(--flight-right)}
+.c3-top-actions>button{min-width:44px;min-height:44px}
+.c3-details-button{border:1px solid var(--c3-line);background:#101d30dc;border-radius:24px;min-height:44px;padding:10px 16px;color:#cce5ed;font-size:14px}
+.c3-flight-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:20px}
+.c3-flight-stats>div{padding:16px;border:1px solid var(--c3-line);border-radius:14px;background:#07112066;min-width:0}
+.c3-flight-stats small{display:block;color:#a8bace;font-size:14px;margin-bottom:6px}.c3-flight-stats strong{font-size:20px;font-weight:500;overflow-wrap:anywhere}
+.c3-settings-row{flex-wrap:wrap}.c3-settings-row select{font-size:16px;max-width:100%;min-height:44px}
+.c3-settings-row input[type=range]{min-height:44px;max-width:100%;accent-color:#b8eadc}
+.c3-dialog{padding:0;overflow:hidden;max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+.c3-dialog[open]{display:flex;flex-direction:column}.c3-dialog-head{padding:20px 22px 0;flex-shrink:0}.c3-dialog-head>button{min-width:44px;min-height:44px}
+.c3-menu-stats{padding:0 22px;flex-wrap:wrap;gap:8px 20px;flex-shrink:0}.c3-tabs{margin:16px 0 0;padding:0 12px;flex-shrink:0}.c3-tabs button{font-size:14px;padding:12px}
+#c3panel{padding:22px;overflow-y:auto;overscroll-behavior:contain;min-height:0}.c3-row p,.c3-row button,.c3-zone-card p,.c3-zone-card button{font-size:14px}.c3-row button{min-height:44px;max-width:none}.c3-help-grid{font-size:14px}.c3-menu-stats span,.c3-save-note,.c3-row .c3-reward{font-size:12px}
+.c3-compact .c3-flow-readout,.c3-compact .c3-camera,.c3-compact .c3-quest-hint,.c3-compact .c3-flight-hint,.c3-compact .c3-save-indicator,.c3-compact .c3-location canvas,.c3-compact .c3-level small,.c3-compact .c3-currencies small,.c3-compact .c3-currencies>span:last-child{display:none}
+.c3-compact .c3-progress-cluster{top:calc(var(--flight-top) + 56px);left:var(--flight-left);min-width:0;width:142px}
+.c3-compact .c3-level{gap:10px}.c3-compact .c3-level>span{font-size:30px}.c3-compact .c3-level>div{min-width:0;flex:1}.c3-compact .c3-xp-track{margin:5px 0}.c3-compact #c3xp{font-size:12px;white-space:nowrap}.c3-compact .c3-currencies{font-size:14px;margin-top:6px}
+.c3-compact .c3-location{top:calc(var(--flight-top) + 56px);right:var(--flight-right);width:auto;max-width:calc(100% - 184px);min-height:44px;border:1px solid var(--c3-line);border-radius:14px;padding:8px 10px;background:#091525a8}
+.c3-compact .c3-location>span{font-size:12px}.c3-compact .c3-location>span:before{content:'◇ ';color:#bcebdc}
+.c3-compact .c3-world-notice{top:calc(var(--flight-top) + 137px);font-size:14px;width:calc(100% - 40px);max-width:360px}.c3-world-notice small{font-size:12px}.c3-compact .c3-scan{top:58%;font-size:12px}.c3-navmarker small,.c3-aim-info>small{font-size:12px;white-space:normal}.c3-aim-info{max-width:180px}
+.c3-focused:has(#c3intro:not([hidden])) .c3-hud{visibility:hidden}
+@media(pointer:coarse),(max-width:680px){
+ #c3mouseLook{display:none!important}
+ .c3-focused .c3-bottom{left:var(--flight-left);right:var(--flight-right);bottom:var(--flight-bottom);gap:8px}.c3-focused .c3-menu-button,.c3-focused .c3-pause-button{min-height:44px;font-size:14px;padding:8px 14px}.c3-menu-button kbd,.c3-skills kbd{display:none}
+ .c3-focused .c3-touch-controls{display:block;pointer-events:none}.c3-focused .c3-joystick{position:absolute;left:var(--flight-left);bottom:calc(var(--flight-bottom) + 66px);width:94px;height:94px;border-radius:50%;border:1px solid #aac9e44a;background:#9bbec510;touch-action:none;pointer-events:auto}.c3-focused .c3-joystick>span{left:27px;top:27px;width:38px;height:38px;border:1px solid #bfd7e899;border-radius:50%;background:#acccdf30;position:absolute;pointer-events:none}
+ .c3-altitude{position:absolute;left:calc(var(--flight-left) + 102px);bottom:calc(var(--flight-bottom) + 67px);display:flex;flex-direction:column;gap:6px}.c3-altitude button{width:44px;height:44px;touch-action:none}
+ .c3-focused .c3-skills{position:fixed;right:var(--flight-right);bottom:calc(var(--flight-bottom) + 64px);display:grid;grid-template-columns:repeat(2,54px);gap:6px}.c3-focused .c3-skills>button{width:54px;min-height:54px;padding:4px;gap:3px;border-radius:14px;touch-action:none;backdrop-filter:none;background:#101e32db}.c3-focused .c3-skills>button small{font-size:12px!important;line-height:1.15}.c3-focused .c3-skills>button>span{font-size:20px}
+ .c3-skills [data-skill=shield]{order:3}
+ .c3-focused .c3-flight-hint{display:none}.c3-top .c3-brand{font-size:12px;letter-spacing:.7px}.c3-brand small{display:none}#c3exit{font-size:14px;padding:8px 12px;gap:4px}
+}
+@media(max-width:520px){.c3-dialog{width:calc(100% - 16px);border-radius:20px}.c3-dialog-head{padding:16px 16px 0}.c3-dialog-head small{font-size:12px;letter-spacing:0}.c3-dialog h3{font-size:25px}.c3-menu-stats{padding:0 16px}.c3-tabs{padding:0 4px}#c3panel{padding:18px 16px}.c3-intro h2{letter-spacing:-3px}.c3-help-grid{grid-template-columns:1fr;gap:6px}.c3-help-grid dd{margin-bottom:12px}.c3-flight-stats>div{padding:12px}.c3-primary{font-size:16px}.c3-eyebrow{font-size:12px;letter-spacing:1px}}
+@media(max-height:550px) and (orientation:landscape){
+ .c3-compact .c3-progress-cluster{top:var(--flight-top);left:180px;width:150px}.c3-compact .c3-currencies{display:none}.c3-compact .c3-location{top:calc(var(--flight-top) + 52px);max-width:170px}.c3-compact .c3-world-notice{top:calc(var(--flight-top) + 68px);width:40%;max-width:320px}.c3-world-notice small{display:none}.c3-compact .c3-scan{top:63%;max-width:40%}.c3-focused .c3-skills{grid-template-columns:repeat(4,54px)}.c3-focused .c3-intro{overflow-y:auto;justify-content:flex-start;padding:66px 20px 20px}.c3-focused .c3-intro>.c3-local-note{display:none}.c3-intro h2{flex-shrink:0}
+}
+@media(prefers-reduced-motion:reduce){.cosmic3d *{animation:none!important;transition:none!important}}

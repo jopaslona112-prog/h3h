@@ -1,0 +1,44 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {CosmicWorld,length} from '../public/cosmic/engine.mjs';
+import {initialState,validateState,SaveService} from '../public/cosmic/state.mjs';
+import {bindAbilityButton,movementInput} from '../public/cosmic/input.mjs';
+import {CosmicAudio,MUSIC_TRACKS} from '../public/cosmic/audio.mjs';
+import {startContract,claimContract,contractInfo} from '../public/cosmic/expedition.mjs';
+import {normalizeContent,DEFAULT_CONTENT} from '../netlify/lib/content.mjs';
+import {FIELD_BINDINGS,defaults} from '../public/admin/visual.mjs';
+
+const world=new CosmicWorld(initialState(),()=>.4);world.start();world.enemies=[];world.asteroids=[];world.orbs=[];world.eventClock=1e9;
+class Button extends EventTarget {disabled=false;classList={add(){},remove(){}};setPointerCapture(id){this.pointer=id;}}
+const button=new Button(),keys=new Set(),holds={boost:true,up:false,down:false,fire:false},stick={x:1,y:0};
+let activations=0;bindAbilityButton(button,()=>{activations++;world.useSkill('dash',movementInput(keys,holds,stick));});
+const pointer=(type,props)=>{const e=new Event(type,{cancelable:true});Object.assign(e,{button:0,detail:1,...props});button.dispatchEvent(e);return e;};
+// A second touch activates immediately while the first touch keeps moving.
+world.update(.04,movementInput(keys,holds,stick));const before=length(world.player.velocity);
+assert.ok(pointer('pointerdown',{pointerId:22}).defaultPrevented);assert.equal(activations,1);assert.ok(world.dashTime>0);assert.ok(length(world.player.velocity)>before*2);
+assert.ok(world.dashDirection.x>.9);assert.equal(stick.x,1);assert.equal(holds.boost,true);
+pointer('pointerup',{pointerId:22});pointer('click',{});assert.equal(activations,1,'no delayed double activation');
+pointer('click',{detail:0});assert.equal(activations,2,'keyboard activation');
+pointer('pointerdown',{pointerId:23});pointer('pointercancel',{pointerId:23});assert.equal(stick.x,1,'cancel only releases the ability finger');
+world.cooldowns.dash=0;world.useSkill('dash',{forward:-1});assert.ok(world.dashDirection.z>0,'backwards dash follows live movement');
+world.cooldowns.dash=0;world.useSkill('dash',{vertical:1});assert.equal(world.dashDirection.y,1);
+world.data.stardust=100000;assert.equal(world.buyUpgrade('dashDrive'),false,'level gate');world.data.level=10;const duration=world.dashDuration,cd=world.cooldownFor('dash');assert.ok(world.buyUpgrade('dashDrive'));assert.ok(world.dashDuration>duration&&world.cooldownFor('dash')<cd);
+assert.ok(world.buyUpgrade('pulse'));world.cooldowns.wave=0;world.useSkill('wave');assert.equal(world.waves.at(-1).radius,30);
+world.dashTime=0;world.player.velocity={x:0,y:0,z:0};world.phenomena=[];
+const relic=world.spawnEvent('relic');world.player.position={...relic.position};
+for(let i=0;i<260;i++)world.update(.02);
+assert.equal(world.data.stats.relics,1);assert.ok(relic.completed);const tokens=world.data.questCurrency;
+for(let i=0;i<100;i++)world.update(.02);assert.equal(world.data.stats.relics,1);assert.equal(world.data.questCurrency,tokens);
+world.phenomena=[];const pulsar=world.spawnEvent('pulsar');world.player.position={...pulsar.position};world.shieldTime=0;world.update(.02);assert.equal(world.data.stats.pulses,0);
+pulsar.emission=0;world.shieldTime=2;world.update(.02);assert.equal(world.data.stats.pulses,1);world.update(.02);assert.equal(world.data.stats.pulses,1,'one reward per pulse');
+assert.ok(startContract(world,'signals'));world.data.stats.relics+=contractInfo(world).target;assert.ok(claimContract(world));assert.equal(claimContract(world),false);
+world.data.pinnedQuest='dash_100';world.data.questCurrency=2000;assert.ok(world.buyCosmetic('singularity'));
+const saved=validateState(world.snapshot());assert.equal(saved.equipped.skin,'singularity');assert.equal(saved.stats.dashes,world.data.stats.dashes);assert.equal(saved.upgrades.dashDrive,1);assert.equal(saved.pinnedQuest,'dash_100');
+const legacy=validateState({version:3,level:12,owned:['ocean','magma'],equipped:{skin:'magma'},stats:{orbs:750},upgrades:{magnet:4}});assert.equal(legacy.level,12);assert.equal(legacy.stats.orbs,750);assert.equal(legacy.upgrades.magnet,4);assert.equal(legacy.equipped.skin,'magma');assert.equal(legacy.stats.dashes,0);
+const storage=new Map();const service=new SaveService({getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)});assert.ok(service.save(saved));assert.deepEqual(service.load().upgrades,saved.upgrades);
+assert.equal(MUSIC_TRACKS.length,6);assert.equal(new Set(MUSIC_TRACKS.map(t=>t.notes.join(','))).size,6);
+const audio=new CosmicAudio();audio.setVolume('music',0);audio.setVolume('fx',.8);audio.setPreset('night');assert.equal(audio.musicVolume,0);assert.equal(audio.fxVolume,.8);assert.equal(audio.track.id,'night');audio.setPreset('auto');audio.setZone(2);assert.equal(audio.track.id,'nebula');
+const raw=structuredClone(DEFAULT_CONTENT);raw.appearance={accent:'#123456',background:'url(javascript:bad)',radius:999};raw.layout={order:['cats','cosmic','cats','letter'],hidden:['cosmic','cats']};raw.photos={together:{mediaId:'12345678-1234-1234-1234-123456789012',title:'Мы вместе'}};raw.entries=[{id:'entry-12345',type:'image',title:'Фото',visible:true,layout:'wide',align:'center',tone:'accent',mediaId:raw.photos.together.mediaId}];
+const normalized=normalizeContent(raw);assert.equal(normalized.appearance.accent,'#123456');assert.equal(normalized.appearance.background,'#101111');assert.equal(normalized.appearance.radius,36);assert.deepEqual(normalized.layout.order,['cats','letter','now','additions']);assert.deepEqual(normalized.layout.hidden,['cats']);assert.equal(normalized.photos.together.title,'Мы вместе');assert.equal(normalized.entries[0].layout,'wide');assert.equal(normalized.entries[0].align,'center');assert.deepEqual(normalizeContent(normalized).photos,normalized.photos);
+assert.ok(defaults({}).appearance);const html=await readFile(new URL('../public/index.html',import.meta.url),'utf8');for(const id of Object.keys(FIELD_BINDINGS))assert.ok(html.includes('id="'+id+'"'),'editable element '+id);
+console.log('PASS: simultaneous movement/dash, pointer/keyboard dispatch, directional dash, upgrade gates, relic/pulsar rewards, new contracts, old/new saves, six melodies, independent volumes, safe visual-editor schema and bindings.');
