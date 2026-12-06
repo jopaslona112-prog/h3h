@@ -243,3 +243,7 @@ Cosmic: 13 скинов, 24 квеста, 8 маяков, 4 типа повто�
 Доставка: полный версионный ZIP, официальный сборщик функций, проверяемые хеши файлов, отдельный загрузчик для браузера.
 
 Несовместимости: новый домен Netlify имеет отдельное хранилище браузера; прогресс переносится вручную. Схема сохранений v3 читается новой игрой; не импортировать её в старую v4. Основной ZIP предназначен для H3H Uploader, обычный Netlify Drop не разворачивает функции. Старый Site и промежуточный redirect logger не изменены; при желании перенаправление logger нужно отдельно обновить на новый URL после публикации.
+
+
+## 2026-12-06 — GitHub Pages migration
+Pages build and workflow prepared; existing Netlify backend retained by user decision. Public API CORS deployed and verified. GitHub push/Pages publication pending repository Write access. See GITHUB_PAGES_MIGRATION.md.

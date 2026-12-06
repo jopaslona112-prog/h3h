@@ -24,3 +24,7 @@
 | NOMERA-01 | Опубликовано и проверено HTTP | Внешний мир, поиск, быстрый выбор, меню и карточка; семь объектов/шесть орбит. Deploy 6ad13dc638f50c2accfe73bf, ready; настройки Telegram сохранены. |
 
 Подробности: V18_REPORT.md и CODEX_HANDOFF.md. Cosmic, МИКРО, админка и серверные исходники вне изменений v17.
+
+
+## 2026-12-06 — GitHub Pages migration
+Pages build and workflow prepared; existing Netlify backend retained by user decision. Public API CORS deployed and verified. GitHub push/Pages publication pending repository Write access. See GITHUB_PAGES_MIGRATION.md.

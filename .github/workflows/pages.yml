@@ -1,0 +1,37 @@
+name: Publish GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Existing regression checks
+        run: npm run check && node checks/pages-migration.test.mjs
+      - uses: actions/configure-pages@v5
+        id: pages
+      - name: Prepare static site
+        env:
+          H3H_BACKEND_URL: https://iridescent-lolly-73cae4.netlify.app
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}/
+        run: node scripts/build-pages.mjs
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist-pages
+      - uses: actions/deploy-pages@v4
+        id: deployment

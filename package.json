@@ -10,29 +10,13 @@
     "check": "node checks/admin.test.mjs && node checks/cosmic-effects.test.mjs && node checks/cosmic3d.test.mjs && node checks/editor-draft.test.mjs && node checks/expedition.test.mjs && node checks/journey.test.mjs && node checks/mouse-look.test.mjs && node checks/notify.test.mjs && node checks/terrarium.test.mjs && node checks/ui-contract.test.mjs && node checks/universe.test.mjs",
     "build": "npm run check",
     "lint": "node --check scripts/preview.mjs && node --check public/app.mjs && node --check public/content.mjs && node --check public/enhance.mjs && node --check public/passport.mjs && node --check public/lang-core.mjs && node --check public/i18n.mjs && node --check public/star-cursor.mjs && node --check public/universe/universe.mjs && node --check public/universe/scene.mjs && node --check public/cosmic/i18n.mjs && node --check public/cosmic/main.mjs && node --check public/spider/game/i18n.mjs && node --check public/spider/game/app.mjs && node --check public/spider/game/collection.mjs && node --check public/spider/game/habitat.mjs && node --check public/admin/admin.mjs",
-    "release": "node scripts/release.mjs"
+    "release": "node scripts/release.mjs",
+    "build:pages": "node scripts/build-pages.mjs"
   },
   "dependencies": {
-    "@google/genai": "^2.4.0",
-    "@tailwindcss/vite": "^4.3.3",
-    "@vitejs/plugin-react": "^6.1.1",
-    "lucide-react": "^0.546.0",
-    "react": "^19.0.1",
-    "react-dom": "^19.0.1",
-    "vite": "^8.3.0",
-    "express": "^4.21.2",
-    "dotenv": "^17.2.3",
-    "motion": "^12.23.24"
+    "@netlify/blobs": "11.0.3"
   },
   "devDependencies": {
-    "@types/node": "^22.14.0",
-    "@types/react": "^19.3.0",
-    "@types/react-dom": "^19.3.0",
-    "autoprefixer": "^10.4.21",
-    "esbuild": "^0.25.0",
-    "tailwindcss": "^4.3.3",
-    "tsx": "^4.21.0",
-    "typescript": "^7.0.2",
-    "@types/express": "^4.17.21"
+    "@netlify/zip-it-and-ship-it": "15.5.1"
   }
 }
