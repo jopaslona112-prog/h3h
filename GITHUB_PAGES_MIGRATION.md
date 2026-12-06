@@ -17,3 +17,11 @@ The previous Netlify production deploy is 6afcb8d40abb883a71139d31 for rollback.
 ## Branch publication
 
 The owner selected branch publication because the stored Git credential lacks workflow scope. The generated frontend was pushed to gh-pages at 114c6e681f201650d224a257034d0a43ccb54069. Owner must select Settings > Pages > Deploy from a branch > gh-pages > /(root). Original .github workflows are preserved in main; the proposed Pages Actions workflow is stored as tools/pages-workflow.yml for later owner installation. Updates to main do not yet automatically update gh-pages. Rebuild with H3H_BACKEND_URL=https://iridescent-lolly-73cae4.netlify.app node scripts/build-pages.mjs and publish dist-pages to gh-pages, or have the owner install the proposed workflow and switch Pages source to GitHub Actions. Never merge gh-pages into main: it is only the generated frontend.
+
+## Active configuration — 2026-12-06
+
+GitHub Pages now uses GitHub Actions. .github/workflows/pages.yml runs on every push to main and can be started manually. Google AI Studio must commit/sync changes to main in jopaslona112-prog/h3h; changes left only in its preview are not published. The job runs the existing regression suites and Pages CORS security checks, builds public into dist-pages with the configured Pages base path, uploads only that frontend, and deploys it. No npm install is needed for these dependency-free checks and static build.
+
+Netlify remains the backend at https://iridescent-lolly-73cae4.netlify.app for Telegram, admin and CMS/media storage. Never deploy the repository root or secrets to Pages. The workflow does not modify Netlify configuration or server-side secrets. Backend code changes require a separate Netlify deployment. A failed frontend check prevents the new version from replacing the published site. The old gh-pages branch is retained as a previous artifact; it is no longer the active publishing source.
+
+Current public URL remains https://jopaslona112-prog.github.io/h3h/. Custom domain was discussed and declined.

@@ -35,3 +35,7 @@ Production: https://iridescent-lolly-73cae4.netlify.app, deploy 6ad13dc638f50c2a
 
 ## 2026-12-06 — GitHub Pages migration
 Pages build and workflow prepared; existing Netlify backend retained by user decision. Public API CORS deployed and verified. GitHub push/Pages publication pending repository Write access. See GITHUB_PAGES_MIGRATION.md.
+
+
+## 2026-12-06 — Automatic frontend deployment
+Installed .github/workflows/pages.yml through the owner browser session and selected GitHub Actions as Pages source. Pushes to main now run regression/security checks and publish the frontend with the existing Netlify API URL. Backend stays on Netlify; its code still requires separate deployment. Domain unchanged by user decision.
