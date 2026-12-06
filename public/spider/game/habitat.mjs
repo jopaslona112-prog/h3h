@@ -328,7 +328,7 @@ export function Be(props){
     if(mode3d)return;
     let destroyed=false,frame=0,last=0,visible=true,painter=null,lastActivity='',prevSpiderX=null,prevSpiderY=null,smoothSpeed=0;
     const motion=matchMedia('(prefers-reduced-motion: reduce)');
-    const load=(path,optional=false)=>new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=()=>optional?resolve(null):reject(Error('Изображение не загрузилось'));image.src=Me('/assets/'+path);});
+    const load=(path,optional=false)=>new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=()=>optional?resolve(null):reject(Error('Изображение не загрузилось'));image.src=Me('assets/'+path);});
     function stop(){cancelAnimationFrame(frame);frame=0;last=0;}
     function start(){if(!destroyed&&!document.hidden&&visible&&painter&&!frame)frame=requestAnimationFrame(tick);}
     function tick(time){

@@ -251,3 +251,6 @@ Pages build and workflow prepared; existing Netlify backend retained by user dec
 
 ## 2026-12-06 — Automatic frontend deployment
 Installed .github/workflows/pages.yml through the owner browser session and selected GitHub Actions as Pages source. Pushes to main now run regression/security checks and publish the frontend with the existing Netlify API URL. Backend stays on Netlify; its code still requires separate deployment. Domain unchanged by user decision.
+
+## 2026-12-06 — Terrarium images on Pages
+Fixed game-relative food and sprite paths so the Pages builder does not rewrite them as global site assets. Added generated-artifact asset checks to npm run check.

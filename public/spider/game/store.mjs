@@ -21,7 +21,7 @@ var ge = 864e5,
             hunger: 14,
             growth: 4,
             detail: `Лёгкий перекус`,
-            image: `/assets/fly.png`
+            image: `assets/fly.png`
         },
         cricket: {
             name: `Сверчок`,
@@ -29,7 +29,7 @@ var ge = 864e5,
             hunger: 23,
             growth: 7,
             detail: `Весёлая охота`,
-            image: `/assets/cricket.png`
+            image: `assets/cricket.png`
         },
         worm: {
             name: `Мучной червь`,
@@ -37,7 +37,7 @@ var ge = 864e5,
             hunger: 28,
             growth: 8,
             detail: `Сытный обед`,
-            image: `/assets/worm.png`
+            image: `assets/worm.png`
         },
         beetle: {
             name: `Маленький жук`,
@@ -45,7 +45,7 @@ var ge = 864e5,
             hunger: 20,
             growth: 6,
             detail: `Хрустящий ужин`,
-            image: `/assets/beetle.png`
+            image: `assets/beetle.png`
         }
     },
     ve = [{

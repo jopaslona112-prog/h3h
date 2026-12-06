@@ -52,7 +52,7 @@ export function SpiderIcon({kind,className}){
       if(kind==='jumper')p.drawImage(image,0,0,128,128,0,-18,120,120);
       else drawSprite(p,image,kind,spriteFrame(kind,'idle',null,0),60,78,112);
     };
-    image.src=Me('/assets/'+(kind==='jumper'?'spider-sheet.png':kind+'-v17.png'));
+    image.src=Me('assets/'+(kind==='jumper'?'spider-sheet.png':kind+'-v17.png'));
     return()=>{stopped=true;image.onload=null;};
   },[kind]);
   return h('canvas',{ref,width:120,height:90,'aria-hidden':true,className:className||'species-art'});
